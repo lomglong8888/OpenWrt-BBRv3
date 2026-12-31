@@ -1,0 +1,41 @@
+diff --git a/package/kernel/linux/modules/netsupport.mk b/package/kernel/linux/modules/netsupport.mk
+--- a/package/kernel/linux/modules/netsupport.mk
++++ b/package/kernel/linux/modules/netsupport.mk
+@@ -1090,6 +1090,26 @@
+ 
+ $(eval $(call KernelPackage,tcp-bbr))
+ 
++define KernelPackage/tcp-bbr3
++  SUBMENU:=$(NETWORK_SUPPORT_MENU)
++  TITLE:=BBRv3 TCP congestion control (Google BBR v3)
++  KCONFIG:=CONFIG_TCP_CONG_BBR3
++  FILES:=$(LINUX_DIR)/net/ipv4/tcp_bbr3.ko
++  AUTOLOAD:=$(call AutoProbe,tcp_bbr3)
++endef
++
++define KernelPackage/tcp-bbr3/description
++ Kernel module for Google's BBRv3 (Bottleneck Bandwidth and RTT, version 3)
++ TCP congestion control, registered as "bbr3". It can be installed and
++ loaded together with kmod-tcp-bbr (BBRv1, "bbr") and selected with
++ "sysctl -w net.ipv4.tcp_congestion_control=bbr3" or per socket via
++ TCP_CONGESTION. Unlike kmod-tcp-bbr, this package does not install a
++ sysctl default, so the system default congestion control is unchanged
++ until it is selected explicitly.
++endef
++
++$(eval $(call KernelPackage,tcp-bbr3))
++
+ define KernelPackage/tls
+   SUBMENU:=$(NETWORK_SUPPORT_MENU)
+   TITLE:=In-kernel TLS Support with HW Offload
+diff --git a/target/linux/generic/config-6.6 b/target/linux/generic/config-6.6
+--- a/target/linux/generic/config-6.6
++++ b/target/linux/generic/config-6.6
+@@ -6428,6 +6428,7 @@
+ # CONFIG_TCIC is not set
+ CONFIG_TCP_CONG_ADVANCED=y
+ # CONFIG_TCP_CONG_BBR is not set
++# CONFIG_TCP_CONG_BBR3 is not set
+ # CONFIG_TCP_CONG_BIC is not set
+ # CONFIG_TCP_CONG_CDG is not set
+ CONFIG_TCP_CONG_CUBIC=y
